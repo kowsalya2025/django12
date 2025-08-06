@@ -1,0 +1,31 @@
+<!-- course_detail.html -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ course.title }}</title>
+</head>
+<body>
+    <h1>{{ course.title }}</h1>
+    <p>{{ course.description }}</p>
+
+    <h2>Lessons:</h2>
+    <ul>
+        {% for lesson in lessons %}
+            <li><strong>{{ lesson.title }}:</strong> {{ lesson.content }}</li>
+        {% empty %}
+            <li>No lessons available for this course.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Teachers:</h2>
+    <ul>
+        {% for teacher in teachers %}
+            <li>{{ teacher.name }}</li>
+        {% empty %}
+            <li>No teachers assigned.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+
